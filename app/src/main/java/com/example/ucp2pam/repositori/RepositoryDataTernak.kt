@@ -79,4 +79,17 @@ class JaringanRepositoryDataTernak(
         return toHewan(parseObj(res.body))
     }
 
+    override suspend fun postDataHewan(h: DataHewan): Boolean = serviceApi.request(
+        "hewan", "POST",
+        JSONObject().put("nama", h.nama).put("jenis", h.jenis)
+            .put("harga", h.harga).put("status", h.status)
+    ).isSuccessful
+
+    override suspend fun editSatuHewan(id: Int, h: DataHewan): Boolean = serviceApi.request(
+        "hewan/$id", "PUT",
+        JSONObject().put("nama", h.nama).put("jenis", h.jenis)
+            .put("harga", h.harga).put("status", h.status)
+    ).isSuccessful
+
+    override suspend fun hapusSatuHewan(id: Int): Boolean = serviceApi.request("hewan/$id", "DELETE").isSuccessful
 }
