@@ -7,4 +7,8 @@
     <color name="teal_700">#FF018786</color>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <color name="emerald_primary">#FF1B5E20</color>
+    <color name="emerald_container">#FFC8E6C9</color>
+    <color name="amber_secondary">#FF8D4E00</color>
 </resources>
