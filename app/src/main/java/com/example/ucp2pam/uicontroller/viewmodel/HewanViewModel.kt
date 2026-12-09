@@ -100,3 +100,25 @@ class EditViewModel(
     savedStateHandle: SavedStateHandle,
     private val repositoryDataTernak: RepositoryDataTernak
 ) : ViewModel() {
+    var uiStateHewan by mutableStateOf(UIStateHewan())
+        private set
+
+    private val idHewan: Int = checkNotNull(savedStateHandle[DestinasiDetail.itemIdArg])
+
+    init {
+        viewModelScope.launch {
+            try { uiStateHewan = repositoryDataTernak.getSatuHewan(idHewan).toUiStateHewan(true) } catch (_: Exception) {}
+        }
+    }
+
+    fun updateUiState(detailsHewan: DetailsHewan) {
+        val valid = detailsHewan.nama.isNotBlank() && detailsHewan.jenis.isNotBlank() && (detailsHewan.harga.toIntOrNull() ?: 0) > 0
+        uiStateHewan = UIStateHewan(detailsHewan = detailsHewan, isEntryValid = valid)
+    }
+
+    suspend fun editSatuHewan(): Boolean {
+        return if (uiStateHewan.isEntryValid) {
+            try { repositoryDataTernak.editSatuHewan(idHewan, uiStateHewan.detailsHewan.toDataHewan()) } catch (_: Exception) { false }
+        } else false
+    }
+}
