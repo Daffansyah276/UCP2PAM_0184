@@ -54,5 +54,29 @@ class JaringanRepositoryDataTernak(
             userId = user.optString("id"),
             username = user.optString("username").ifBlank { email.substringBefore("@") }
         )
+        return true to obj.optString("message")
+    }
+
+    private fun toHewan(o: JSONObject) = DataHewan(
+        id = o.optInt("id"),
+        nama = o.optString("nama"),
+        jenis = o.optString("jenis"),
+        harga = o.optInt("harga"),
+        status = o.optString("status", "tersedia")
+    )
+
+    override suspend fun getDataHewan(search: String?): List<DataHewan> {
+        val res = serviceApi.request("hewan")
+        if (!res.isSuccessful) throw IllegalStateException()
+        val arr = parseArray(res.body)
+        val list = (0 until arr.length()).map { toHewan(arr.getJSONObject(it)) }
+        return if (search.isNullOrBlank()) list else list.filter { it.nama.contains(search, true) || it.jenis.contains(search, true) }
+    }
+
+    override suspend fun getSatuHewan(id: Int): DataHewan {
+        val res = serviceApi.request("hewan/$id")
+        if (!res.isSuccessful) throw IllegalStateException()
+        return toHewan(parseObj(res.body))
+    }
 
 }
