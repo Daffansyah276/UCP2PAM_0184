@@ -1,0 +1,69 @@
+package com.example.ucp2pam.uicontroller.viewmodel
+
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.lifecycle.SavedStateHandle
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.example.ucp2pam.modeldata.DataHewan
+import com.example.ucp2pam.repositori.RepositoryDataTernak
+import com.example.ucp2pam.uicontroller.route.DestinasiDetail
+import kotlinx.coroutines.launch
+
+data class UIStateHewan(
+    val detailsHewan: DetailsHewan = DetailsHewan(),
+    val isEntryValid: Boolean = false
+)
+
+data class DetailsHewan(
+    val id: Int = 0,
+    val nama: String = "",
+    val jenis: String = "",
+    val harga: String = "",
+    val status: String = "tersedia"
+)
+
+fun DetailsHewan.toDataHewan(): DataHewan = DataHewan(
+    id = id,
+    nama = nama,
+    jenis = jenis,
+    harga = harga.toIntOrNull() ?: 0,
+    status = status.ifBlank { "tersedia" }
+)
+
+fun DataHewan.toDetailsHewan(): DetailsHewan = DetailsHewan(
+    id = id,
+    nama = nama,
+    jenis = jenis,
+    harga = harga.toString(),
+    status = status
+)
+
+fun DataHewan.toUiStateHewan(isEntryValid: Boolean = false): UIStateHewan = UIStateHewan(
+    detailsHewan = this.toDetailsHewan(),
+    isEntryValid = isEntryValid
+)
+
+class EntryViewModel(private val repositoryDataTernak: RepositoryDataTernak) : ViewModel() {
+    var uiStateHewan by mutableStateOf(UIStateHewan())
+        private set
+
+    private fun validasiInput(uiState: DetailsHewan = uiStateHewan.detailsHewan): Boolean {
+        return uiState.nama.isNotBlank() && uiState.jenis.isNotBlank() && (uiState.harga.toIntOrNull() ?: 0) > 0
+    }
+
+    fun updateUiState(detailsHewan: DetailsHewan) {
+        uiStateHewan = UIStateHewan(detailsHewan = detailsHewan, isEntryValid = validasiInput(detailsHewan))
+    }
+
+    suspend fun addHewan(): Boolean {
+        return if (validasiInput()) {
+            try { repositoryDataTernak.postDataHewan(uiStateHewan.detailsHewan.toDataHewan()) } catch (_: Exception) { false }
+        } else false
+    }
+}
+
+sealed interface StatusUIDetail {
+    data class Success(val satuHewan: DataHewan) : StatusUIDetail
+    object Error : StatusUIDetail
