@@ -67,3 +67,36 @@ class EntryViewModel(private val repositoryDataTernak: RepositoryDataTernak) : V
 sealed interface StatusUIDetail {
     data class Success(val satuHewan: DataHewan) : StatusUIDetail
     object Error : StatusUIDetail
+    object Loading : StatusUIDetail
+}
+
+class DetailViewModel(
+    savedStateHandle: SavedStateHandle,
+    private val repositoryDataTernak: RepositoryDataTernak
+) : ViewModel() {
+    private val idHewan: Int = checkNotNull(savedStateHandle[DestinasiDetail.itemIdArg])
+
+    var statusUIDetail: StatusUIDetail by mutableStateOf(StatusUIDetail.Loading)
+        private set
+
+    init { getSatuHewan() }
+
+    fun getSatuHewan() {
+        viewModelScope.launch {
+            statusUIDetail = StatusUIDetail.Loading
+            statusUIDetail = try {
+                StatusUIDetail.Success(repositoryDataTernak.getSatuHewan(idHewan))
+            } catch (_: Exception) {
+                StatusUIDetail.Error
+            }
+        }
+    }
+
+    suspend fun hapusSatuHewan(): Boolean =
+        try { repositoryDataTernak.hapusSatuHewan(idHewan) } catch (_: Exception) { false }
+}
+
+class EditViewModel(
+    savedStateHandle: SavedStateHandle,
+    private val repositoryDataTernak: RepositoryDataTernak
+) : ViewModel() {
