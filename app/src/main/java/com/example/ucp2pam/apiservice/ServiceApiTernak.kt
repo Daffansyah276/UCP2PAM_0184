@@ -49,4 +49,20 @@ class ServiceApiTernak(
         ResponApi(code, code in 200..299, text)
     }
 
+    private suspend fun refreshToken(): Boolean {
+        val refresh = sessionManager.getRefreshToken() ?: return false
+        if (refresh.isBlank()) return false
+        val res = request("auth/refresh", "POST", JSONObject().put("refreshToken", refresh), withAuth = false, isRetry = true)
+        return if (res.isSuccessful) {
+            val obj = JSONObject(res.body)
+            val newToken = obj.optString("token")
+            if (newToken.isNotBlank()) {
+                sessionManager.updateTokens(newToken, obj.optString("refreshToken", refresh))
+                true
+            } else false
+        } else {
+            sessionManager.clearSession()
+            false
+        }
+    }
 }
