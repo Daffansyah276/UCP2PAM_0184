@@ -75,3 +75,65 @@ fun LoginScreen(
     }
 }
 
+@Composable
+fun RegisterScreen(
+    onRegisterSuccess: () -> Unit,
+    navigateBack: () -> Unit,
+    modifier: Modifier = Modifier,
+    viewModel: AuthViewModel = viewModel(factory = PenyediaViewModel.Factory)
+) {
+    val state = viewModel.uiStateAuth
+    LaunchedEffect(state.isSuccess) { if (state.isSuccess) onRegisterSuccess() }
+
+    Column(
+        modifier = modifier.fillMaxSize().padding(dimensionResource(R.dimen.padding_extra_large)).verticalScroll(rememberScrollState()),
+        verticalArrangement = Arrangement.Center,
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        Text(stringResource(R.string.title_register), style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
+        Spacer(Modifier.height(dimensionResource(R.dimen.padding_large)))
+
+        OutlinedTextField(
+            value = state.username,
+            onValueChange = { viewModel.updateUiState(state.copy(username = it)) },
+            label = { Text(stringResource(R.string.label_username)) },
+            singleLine = true,
+            modifier = Modifier.fillMaxWidth()
+        )
+        Spacer(Modifier.height(dimensionResource(R.dimen.padding_medium)))
+
+        OutlinedTextField(
+            value = state.email,
+            onValueChange = { viewModel.updateUiState(state.copy(email = it)) },
+            label = { Text(stringResource(R.string.label_email)) },
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
+            singleLine = true,
+            modifier = Modifier.fillMaxWidth()
+        )
+        Spacer(Modifier.height(dimensionResource(R.dimen.padding_medium)))
+
+        OutlinedTextField(
+            value = state.password,
+            onValueChange = { viewModel.updateUiState(state.copy(password = it)) },
+            label = { Text(stringResource(R.string.label_password)) },
+            visualTransformation = PasswordVisualTransformation(),
+            singleLine = true,
+            modifier = Modifier.fillMaxWidth()
+        )
+
+        if (state.errorMessage != null) {
+            Spacer(Modifier.height(dimensionResource(R.dimen.padding_small)))
+            Text(
+                text = if (state.errorMessage == "INVALID_INPUT") stringResource(R.string.err_auth_kosong) else state.errorMessage,
+                color = MaterialTheme.colorScheme.error,
+                style = MaterialTheme.typography.bodySmall
+            )
+        }
+
+        Spacer(Modifier.height(dimensionResource(R.dimen.padding_large)))
+        Button(onClick = viewModel::register, enabled = !state.isLoading, modifier = Modifier.fillMaxWidth()) {
+            Text(stringResource(R.string.btn_register))
+        }
+        TextButton(onClick = navigateBack) { Text(stringResource(R.string.link_ke_login)) }
+    }
+}
