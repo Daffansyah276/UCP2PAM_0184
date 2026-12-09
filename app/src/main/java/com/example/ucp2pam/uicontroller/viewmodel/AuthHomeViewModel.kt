@@ -67,3 +67,40 @@ class AuthViewModel(
 }
 
 sealed interface StatusUiHewan {
+    data class Success(val hewan: List<DataHewan> = listOf()) : StatusUiHewan
+    object Error : StatusUiHewan
+    object Loading : StatusUiHewan
+}
+
+class HomeViewModel(
+    private val repositoryDataTernak: RepositoryDataTernak,
+    private val sessionManager: SessionManager
+) : ViewModel() {
+    var listHewan: StatusUiHewan by mutableStateOf(StatusUiHewan.Loading)
+        private set
+
+    var searchQuery by mutableStateOf("")
+        private set
+
+    val username: String get() = sessionManager.getUsername()
+
+    init { loadHewan() }
+
+    fun updateSearch(query: String) {
+        searchQuery = query
+        loadHewan()
+    }
+
+    fun loadHewan() {
+        viewModelScope.launch {
+            listHewan = StatusUiHewan.Loading
+            listHewan = try {
+                StatusUiHewan.Success(repositoryDataTernak.getDataHewan(searchQuery.ifBlank { null }))
+            } catch (_: Exception) {
+                StatusUiHewan.Error
+            }
+        }
+    }
+
+    fun logout() = sessionManager.clearSession()
+}
