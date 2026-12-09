@@ -40,4 +40,61 @@
     <string name="halo_pengguna">Halo, %1$s</string>
     <string name="badge_role">Peran: %1$s</string>
     <string name="menu_modul_title">Modul Manajemen &amp; CRUDS</string>
+    <string name="menu_kategori">Kategori</string>
+    <string name="menu_kesehatan">Kesehatan</string>
+    <string name="menu_pakan">Pakan</string>
+    <string name="menu_transaksi">Transaksi</string>
+    <string name="menu_arsip_file">Arsip File</string>
+    <string name="daftar_hewan_title">Daftar Hewan Ternak</string>
+    <string name="akses_terbatas_info">Mode Pembeli: Anda dapat mencari hewan, melihat rekam medis, bertransaksi, dan menyimpan struk lokal.</string>
+
+    <string name="title_entry_hewan">Tambah Hewan Ternak</string>
+    <string name="title_detail_hewan">Detail Hewan Ternak</string>
+    <string name="title_edit_hewan">Edit Hewan Ternak</string>
+    <string name="label_nama_hewan">Nama Hewan*</string>
+    <string name="label_jenis_hewan">Jenis / Ras*</string>
+    <string name="label_tanggal_lahir">Tanggal Lahir (YYYY-MM-DD)*</string>
+    <string name="label_harga_hewan">Harga (Rp)*</string>
+    <string name="label_status_hewan">Status (tersedia / terjual)*</string>
+    <string name="label_kategori_id">ID Kategori Ternak*</string>
+    <string name="detail_nama_hewan">Nama Hewan :</string>
+    <string name="detail_jenis_hewan">Jenis / Ras :</string>
+    <string name="detail_tgl_lahir">Tanggal Lahir :</string>
+    <string name="detail_harga">Harga :</string>
+    <string name="detail_status">Status :</string>
+    <string name="detail_kategori">ID Kategori :</string>
+    <string name="format_rupiah">Rp %1$d</string>
+
+    <string name="title_kategori">CRUDS Kategori Ternak</string>
+    <string name="label_kode_kategori">Kode Kategori (misal: KTG-01)*</string>
+    <string name="label_nama_kategori">Nama Kategori*</string>
+    <string name="label_deskripsi_kategori">Deskripsi Kategori*</string>
+
+    <string name="title_kesehatan">CRUDS Kesehatan &amp; Vaksin</string>
+    <string name="label_hewan_id">ID Hewan*</string>
+    <string name="label_tgl_periksa">Tanggal Periksa (YYYY-MM-DD)*</string>
+    <string name="label_jenis_vaksin">Jenis Vaksin / Pemeriksaan*</string>
+    <string name="label_catatan_dokter">Catatan Dokter*</string>
+    <string name="label_status_kesehatan">Status (sehat / perawatan)*</string>
+
+    <string name="title_pakan">CRUDS Stok Pakan Kandang</string>
+    <string name="label_nama_pakan">Nama Pakan*</string>
+    <string name="label_stok_kg">Stok (Kg)*</string>
+    <string name="label_harga_kg">Harga per Kg (Rp)*</string>
+    <string name="label_supplier">Nama Supplier*</string>
+    <string name="format_info_pakan">Stok: %1$d Kg | Rp %2$d/Kg</string>
+
+    <string name="title_transaksi">CRUDS Transaksi Penjualan</string>
+    <string name="label_nama_pembeli">Nama Pembeli*</string>
+    <string name="label_tgl_transaksi">Tanggal Transaksi (YYYY-MM-DD)*</string>
+    <string name="label_total_harga">Total Harga (Rp)*</string>
+    <string name="label_status_bayar">Status Bayar (lunas / pending)*</string>
+    <string name="btn_export_struk">Simpan Struk ke File Lokal</string>
+    <string name="msg_struk_tersimpan">Struk berhasil disimpan ke penyimpanan lokal!</string>
+
+    <string name="title_file_storage">Penyimpanan &amp; Baca File Lokal</string>
+    <string name="daftar_file_lokal">Daftar File Tersimpan di Perangkat</string>
+    <string name="isi_file_terpilih">Isi Dokumen Lokal Terpilih</string>
+    <string name="belum_ada_file">Belum ada file lokal tersimpan.</string>
+    <string name="msg_file_tersimpan">Laporan berhasil disimpan ke file lokal!</string>
 </resources>
