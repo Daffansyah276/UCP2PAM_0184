@@ -18,4 +18,26 @@
     <string name="cari_placeholder">Cari data…</string>
     <string name="clear_search">Hapus pencarian</string>
 
+    <string name="title_login">Masuk Akun</string>
+    <string name="title_register">Daftar Akun Baru</string>
+    <string name="subtitle_auth">Sistem Manajemen &amp; Penjualan Hewan Ternak</string>
+    <string name="label_username">Username*</string>
+    <string name="label_email">Email*</string>
+    <string name="label_password">Password (min. 8 karakter)*</string>
+    <string name="label_role">Pilih Peran Akun*</string>
+    <string name="role_admin">admin</string>
+    <string name="role_pembeli">pembeli</string>
+    <string name="role_admin_label">Peternak / Admin</string>
+    <string name="role_pembeli_label">Pembeli</string>
+    <string name="btn_login">Masuk</string>
+    <string name="btn_register">Daftar</string>
+    <string name="link_ke_register">Belum punya akun? Daftar di sini</string>
+    <string name="link_ke_login">Sudah punya akun? Masuk di sini</string>
+    <string name="btn_logout">Keluar</string>
+    <string name="err_auth_kosong">Pastikan semua kolom terisi valid (password min. 8 karakter)</string>
+
+    <string name="title_home">Beranda TernakKu</string>
+    <string name="halo_pengguna">Halo, %1$s</string>
+    <string name="badge_role">Peran: %1$s</string>
+    <string name="menu_modul_title">Modul Manajemen &amp; CRUDS</string>
 </resources>
