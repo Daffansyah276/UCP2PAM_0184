@@ -40,3 +40,46 @@ class SessionManager(context: Context) {
 
 class FileStorageManager(private val context: Context) {
     private val folder: File
+        get() = File(context.filesDir, FOLDER_NAME).apply { if (!exists()) mkdirs() }
+
+    fun simpanFile(namaFile: String, konten: String): File =
+        File(folder, namaFile).apply { writeText(konten, Charsets.UTF_8) }
+
+    fun daftarFile(): List<File> =
+        folder.listFiles()?.sortedByDescending { it.lastModified() } ?: emptyList()
+
+    fun bacaFile(namaFile: String): String =
+        File(folder, namaFile).let { if (it.exists()) it.readText(Charsets.UTF_8) else "" }
+
+    fun hapusFile(namaFile: String): Boolean =
+        File(folder, namaFile).let { it.exists() && it.delete() }
+
+    companion object {
+        private const val FOLDER_NAME = "arsip_ternak"
+    }
+}
+
+interface ContainerApp {
+    val sessionManager: SessionManager
+    val fileStorageManager: FileStorageManager
+    val repositoryDataTernak: RepositoryDataTernak
+}
+
+class DefaultContainerApp(context: Context) : ContainerApp {
+    override val sessionManager by lazy { SessionManager(context) }
+    override val fileStorageManager by lazy { FileStorageManager(context) }
+    private val serviceApi by lazy {
+        ServiceApiTernak(context.getString(R.string.base_url_api), sessionManager)
+    }
+    override val repositoryDataTernak: RepositoryDataTernak by lazy {
+        JaringanRepositoryDataTernak(serviceApi, sessionManager)
+    }
+}
+
+class AplikasiTernak : Application() {
+    lateinit var container: ContainerApp
+    override fun onCreate() {
+        super.onCreate()
+        container = DefaultContainerApp(this)
+    }
+}
