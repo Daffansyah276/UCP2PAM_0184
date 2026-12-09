@@ -113,3 +113,45 @@ fun HomeBody(
             is StatusUiHewan.Loading -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
             is StatusUiHewan.Success -> DaftarHewan(itemHewan = statusUiHewan.hewan, onHewanClick = { onHewanClick(it.id) })
             is StatusUiHewan.Error -> ErrorScreen(retryAction = retryAction, modifier = Modifier.fillMaxSize())
+        }
+    }
+}
+
+@Composable
+fun ErrorScreen(retryAction: () -> Unit, modifier: Modifier = Modifier) {
+    Column(modifier = modifier, verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
+        Text(text = stringResource(R.string.gagal_memuat), modifier = Modifier.padding(dimensionResource(R.dimen.padding_large)))
+        Button(onClick = retryAction) { Text(stringResource(R.string.retry)) }
+    }
+}
+
+@Composable
+fun DaftarHewan(itemHewan: List<DataHewan>, onHewanClick: (DataHewan) -> Unit, modifier: Modifier = Modifier) {
+    if (itemHewan.isEmpty()) {
+        Box(modifier.fillMaxSize(), contentAlignment = Alignment.Center) { Text(stringResource(R.string.data_kosong)) }
+    } else {
+        LazyColumn(modifier = modifier) {
+            items(items = itemHewan, key = { it.id }) { hewan ->
+                ItemHewan(
+                    hewan = hewan,
+                    modifier = Modifier.padding(vertical = dimensionResource(R.dimen.padding_small)).clickable { onHewanClick(hewan) }
+                )
+            }
+        }
+    }
+}
+
+@Composable
+fun ItemHewan(hewan: DataHewan, modifier: Modifier = Modifier) {
+    Card(modifier = modifier.fillMaxWidth(), elevation = CardDefaults.cardElevation(defaultElevation = dimensionResource(R.dimen.card_elevation))) {
+        Column(modifier = Modifier.padding(dimensionResource(R.dimen.padding_large)), verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.padding_small))) {
+            Row(modifier = Modifier.fillMaxWidth()) {
+                Text(text = hewan.nama, style = MaterialTheme.typography.titleLarge)
+                Spacer(Modifier.weight(1f))
+                AssistChip(onClick = {}, label = { Text(hewan.status) })
+            }
+            Text(text = hewan.jenis, style = MaterialTheme.typography.titleMedium)
+            Text(text = stringResource(R.string.format_rupiah, hewan.harga), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
+        }
+    }
+}
