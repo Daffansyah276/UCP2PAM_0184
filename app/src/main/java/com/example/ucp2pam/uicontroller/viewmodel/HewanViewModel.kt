@@ -20,6 +20,7 @@ data class DetailsHewan(
     val id: Int = 0,
     val nama: String = "",
     val jenis: String = "",
+    val tanggalLahir: String = "",
     val harga: String = "",
     val status: String = "tersedia"
 )
@@ -28,6 +29,7 @@ fun DetailsHewan.toDataHewan(): DataHewan = DataHewan(
     id = id,
     nama = nama,
     jenis = jenis,
+    tanggalLahir = tanggalLahir,
     harga = harga.toIntOrNull() ?: 0,
     status = status.ifBlank { "tersedia" }
 )
@@ -36,6 +38,7 @@ fun DataHewan.toDetailsHewan(): DetailsHewan = DetailsHewan(
     id = id,
     nama = nama,
     jenis = jenis,
+    tanggalLahir = tanggalLahir,
     harga = harga.toString(),
     status = status
 )
@@ -50,7 +53,8 @@ class EntryViewModel(private val repositoryDataTernak: RepositoryDataTernak) : V
         private set
 
     private fun validasiInput(uiState: DetailsHewan = uiStateHewan.detailsHewan): Boolean {
-        return uiState.nama.isNotBlank() && uiState.jenis.isNotBlank() && (uiState.harga.toIntOrNull() ?: 0) > 0
+        return uiState.nama.isNotBlank() && uiState.jenis.isNotBlank() &&
+                uiState.tanggalLahir.isNotBlank() && (uiState.harga.toIntOrNull() ?: 0) > 0
     }
 
     fun updateUiState(detailsHewan: DetailsHewan) {
