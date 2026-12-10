@@ -78,6 +78,7 @@ fun EntryHewanBody(
     ) {
         OutlinedTextField(value = d.nama, onValueChange = { onHewanValueChange(d.copy(nama = it)) }, label = { Text(stringResource(R.string.label_nama_hewan)) }, modifier = Modifier.fillMaxWidth(), singleLine = true)
         OutlinedTextField(value = d.jenis, onValueChange = { onHewanValueChange(d.copy(jenis = it)) }, label = { Text(stringResource(R.string.label_jenis_hewan)) }, modifier = Modifier.fillMaxWidth(), singleLine = true)
+        OutlinedTextField(value = d.tanggalLahir, onValueChange = { onHewanValueChange(d.copy(tanggalLahir = it)) }, label = { Text(stringResource(R.string.label_tanggal_lahir)) }, modifier = Modifier.fillMaxWidth(), singleLine = true)
         OutlinedTextField(value = d.harga, onValueChange = { onHewanValueChange(d.copy(harga = it)) }, label = { Text(stringResource(R.string.label_harga_hewan)) }, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number), modifier = Modifier.fillMaxWidth(), singleLine = true)
         OutlinedTextField(value = d.status, onValueChange = { onHewanValueChange(d.copy(status = it)) }, label = { Text(stringResource(R.string.label_status_hewan)) }, modifier = Modifier.fillMaxWidth(), singleLine = true)
         Text(text = stringResource(R.string.required_field), modifier = Modifier.padding(start = dimensionResource(R.dimen.padding_medium)))
@@ -130,6 +131,7 @@ fun DetailsHewanScreen(
                         Column(modifier = Modifier.fillMaxWidth().padding(dimensionResource(R.dimen.padding_medium)), verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.padding_medium))) {
                             BarisDetailData(R.string.detail_nama_hewan, h.nama)
                             BarisDetailData(R.string.detail_jenis_hewan, h.jenis)
+                            BarisDetailData(R.string.detail_tgl_lahir, h.tanggalLahir)
                             BarisDetailData(R.string.detail_harga, stringResource(R.string.format_rupiah, h.harga))
                             BarisDetailData(R.string.detail_status, h.status)
                         }
