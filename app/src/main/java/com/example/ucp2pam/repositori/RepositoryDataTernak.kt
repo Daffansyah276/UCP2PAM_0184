@@ -61,6 +61,7 @@ class JaringanRepositoryDataTernak(
         id = o.optInt("id"),
         nama = o.optString("nama"),
         jenis = o.optString("jenis"),
+        tanggalLahir = o.optString("tanggal_lahir"),
         harga = o.optInt("harga"),
         status = o.optString("status", "tersedia")
     )
@@ -82,13 +83,13 @@ class JaringanRepositoryDataTernak(
     override suspend fun postDataHewan(h: DataHewan): Boolean = serviceApi.request(
         "hewan", "POST",
         JSONObject().put("nama", h.nama).put("jenis", h.jenis)
-            .put("harga", h.harga).put("status", h.status)
+            .put("tanggal_lahir", h.tanggalLahir.ifBlank { JSONObject.NULL }).put("harga", h.harga).put("status", h.status)
     ).isSuccessful
 
     override suspend fun editSatuHewan(id: Int, h: DataHewan): Boolean = serviceApi.request(
         "hewan/$id", "PUT",
         JSONObject().put("nama", h.nama).put("jenis", h.jenis)
-            .put("harga", h.harga).put("status", h.status)
+            .put("tanggal_lahir", h.tanggalLahir.ifBlank { JSONObject.NULL }).put("harga", h.harga).put("status", h.status)
     ).isSuccessful
 
     override suspend fun hapusSatuHewan(id: Int): Boolean = serviceApi.request("hewan/$id", "DELETE").isSuccessful
